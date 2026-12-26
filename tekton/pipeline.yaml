@@ -100,4 +100,3 @@ spec:
             oc rollout status deployment/accounts --timeout=180s
       runAfter:
         - build
-EOF
