@@ -1,3 +1,4 @@
+cat <<'EOF' > tekton/pipeline.yaml
 #
 # This pipeline needs the following tasks from Tekton Catalog
 #   - git-clone
@@ -84,7 +85,7 @@ spec:
 
     - name: deploy
       workspaces:
-        - name: source
+        - name: manifest-dir
           workspace: pipeline-workspace
       taskRef:
         name: openshift-client
@@ -99,3 +100,4 @@ spec:
             oc rollout status deployment/accounts --timeout=180s
       runAfter:
         - build
+EOF
