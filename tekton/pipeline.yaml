@@ -81,3 +81,21 @@ spec:
       runAfter:
         - lint
         - tests
+
+    - name: deploy
+      workspaces:
+        - name: source
+          workspace: pipeline-workspace
+      taskRef:
+        name: openshift-client
+        kind: ClusterTask
+      params:
+        - name: SCRIPT
+          value: |
+            set -eu
+            sed -i "s|IMAGE_NAME_HERE|image-registry.openshift-image-registry.svc:5000/$(context.pipelineRun.namespace)/accounts:latest|g" deploy/deployment.yaml
+            oc apply -f deploy/deployment.yaml
+            oc apply -f deploy/service.yaml
+            oc rollout status deployment/accounts --timeout=180s
+      runAfter:
+        - build
